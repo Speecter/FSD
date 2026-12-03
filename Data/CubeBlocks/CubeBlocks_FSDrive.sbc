@@ -1,0 +1,803 @@
+<?xml version="1.0"?>
+<Definitions xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <CubeBlocks>
+
+    <!-- Small Grid Class B (Cruise Only) -->
+     <Definition xsi:type="MyObjectBuilder_UpgradeModuleDefinition">
+      <Id>
+        <TypeId>UpgradeModule</TypeId>
+        <SubtypeId>FSDriveSmall</SubtypeId>
+      </Id>
+      <DisplayName>B5 Frameshift Drive</DisplayName>
+      <Icon>Textures\GUI\Icons\Cubes\FSDriveSmallB.dds</Icon>
+      <Description>Compact version of the B7 supercruise-only FSD. Only one drive is active at a time per grid.
+Modes: Supercruise
+Top Speed: 50km/s
+Heat Gen Rate: 1/sec per 5MW in use
+Heat Capacity: 500
+Heat Dissipation: 4/sec</Description>
+      <CubeSize>Small</CubeSize>
+      <BlockTopology>TriangleMesh</BlockTopology>
+      <Size x="3" y="3" z="2" />
+      <ModelOffset x="0" y="0" z="0" />
+      <Model>Models\Cubes\Small\MiniJumpDrive.mwm</Model>
+      <Components>
+        <Component Subtype="SteelPlate" Count="20" />
+        <Component Subtype="MetalGrid" Count="30" />
+        <Component Subtype="GravityGenerator" Count="10" />
+        <Component Subtype="Detector" Count="10" />
+        <Component Subtype="PowerCell" Count="60" />
+        <Component Subtype="Superconductor" Count="500" />
+        <Component Subtype="Computer" Count="200" />
+        <Component Subtype="Construction" Count="20" />
+        <Component Subtype="SteelPlate" Count="10" />
+      </Components>
+      <CriticalComponent Subtype="Computer" Index="0" />
+      <MountPoints>
+        <MountPoint Side="Top" StartX="0" StartY="0" EndX="3" EndY="2" />
+        <MountPoint Side="Back" StartX="0" StartY="0" EndX="3" EndY="3" />
+        <MountPoint Side="Left" StartX="0" StartY="0" EndX="2" EndY="3" />
+        <MountPoint Side="Front" StartX="0" StartY="0" EndX="3" EndY="3" />
+        <MountPoint Side="Right" StartX="0" StartY="0" EndX="2" EndY="3" />
+        <MountPoint Side="Bottom" StartX="0" StartY="0" EndX="3" EndY="2" Default="true" />
+      </MountPoints>
+      <BuildProgressModels>
+        <Model BuildPercentUpperBound="0.33" File="Models\Cubes\Small\MiniJumpDriveConstruction_1.mwm" />
+        <Model BuildPercentUpperBound="0.66" File="Models\Cubes\Small\MiniJumpDriveConstruction_2.mwm" />
+        <Model BuildPercentUpperBound="1.00" File="Models\Cubes\Small\MiniJumpDriveConstruction_3.mwm" />
+      </BuildProgressModels>
+      <BlockPairName>FSDrive_B</BlockPairName>
+      <MirroringY>Z</MirroringY>
+      <MirroringZ>Y</MirroringZ>
+      <EdgeType>Light</EdgeType>
+			<BuildTimeSeconds>60</BuildTimeSeconds>
+			<DamageEffectName>Damage_Electrical_Damaged</DamageEffectName>
+			<DamagedSound>ParticleElectrical</DamagedSound>
+      <Upgrades></Upgrades>
+      <ResourceSinkGroup>Charging</ResourceSinkGroup>
+      <RequiredPowerInput>32</RequiredPowerInput>
+			<DestroyEffect>Explosion_Warhead_30</DestroyEffect>
+			<DestroySound>WepLrgWarheadExpl</DestroySound>
+      <TargetingGroups>
+				<string>Propulsion</string>
+			</TargetingGroups>
+      <PCU>250</PCU>
+      <IsAirTight>true</IsAirTight>
+    </Definition>
+
+    <!-- Small Grid Class A (Cruise + Hyperspace) -->
+    <Definition xsi:type="MyObjectBuilder_UpgradeModuleDefinition">
+      <Id>
+        <TypeId>UpgradeModule</TypeId>
+        <SubtypeId>FSDriveSmall_A</SubtypeId>
+      </Id>
+      <DisplayName>A5 Frameshift Drive</DisplayName>
+      <Icon>Textures\GUI\Icons\Cubes\FSDriveSmallA.dds</Icon>
+      <Description>Compact version of the A7 cruise + hyperdrive FSD. Only one drive is active at a time per grid.
+Modes: Supercruise, Hyperspace
+Top Speed: 50km/s
+Heat Gen Rate: 1/sec per 5MW in use
+Heat Capacity: 600
+Heat Dissipation: 4/sec</Description>
+      <CubeSize>Small</CubeSize>
+      <BlockTopology>TriangleMesh</BlockTopology>
+      <Size x="3" y="3" z="2" />
+      <ModelOffset x="0" y="0" z="0" />
+      <Model>Models\Cubes\Small\MiniJumpDrive.mwm</Model>
+      <Components>
+        <Component Subtype="SteelPlate" Count="20" />
+        <Component Subtype="MetalGrid" Count="30" />
+        <Component Subtype="GravityGenerator" Count="15" />
+        <Component Subtype="Detector" Count="15" />
+        <Component Subtype="PowerCell" Count="80" />
+        <Component Subtype="HyperCapacitor" Count="40" />
+        <Component Subtype="Superconductor" Count="800" />
+        <Component Subtype="Computer" Count="200" />
+        <Component Subtype="Construction" Count="20" />
+        <Component Subtype="SteelPlate" Count="10" />
+      </Components>
+      <CriticalComponent Subtype="Computer" Index="0" />
+      <MountPoints>
+        <MountPoint Side="Top" StartX="0" StartY="0" EndX="3" EndY="2" />
+        <MountPoint Side="Back" StartX="0" StartY="0" EndX="3" EndY="3" />
+        <MountPoint Side="Left" StartX="0" StartY="0" EndX="2" EndY="3" />
+        <MountPoint Side="Front" StartX="0" StartY="0" EndX="3" EndY="3" />
+        <MountPoint Side="Right" StartX="0" StartY="0" EndX="2" EndY="3" />
+        <MountPoint Side="Bottom" StartX="0" StartY="0" EndX="3" EndY="2" Default="true" />
+      </MountPoints>
+      <BuildProgressModels>
+        <Model BuildPercentUpperBound="0.33" File="Models\Cubes\Small\MiniJumpDriveConstruction_1.mwm" />
+        <Model BuildPercentUpperBound="0.66" File="Models\Cubes\Small\MiniJumpDriveConstruction_2.mwm" />
+        <Model BuildPercentUpperBound="1.00" File="Models\Cubes\Small\MiniJumpDriveConstruction_3.mwm" />
+      </BuildProgressModels>
+      <BlockPairName>FSDrive_A</BlockPairName>
+      <MirroringY>Z</MirroringY>
+      <MirroringZ>Y</MirroringZ>
+      <EdgeType>Light</EdgeType>
+      <BuildTimeSeconds>60</BuildTimeSeconds>
+      <DamageEffectName>Damage_Electrical_Damaged</DamageEffectName>
+      <DamagedSound>ParticleElectrical</DamagedSound>
+      <Upgrades></Upgrades>
+      <ResourceSinkGroup>Charging</ResourceSinkGroup>
+      <RequiredPowerInput>32</RequiredPowerInput>
+      <DestroyEffect>Explosion_Warhead_30</DestroyEffect>
+      <DestroySound>WepLrgWarheadExpl</DestroySound>
+      <TargetingGroups>
+        <string>Propulsion</string>
+      </TargetingGroups>
+      <PCU>250</PCU>
+      <IsAirTight>true</IsAirTight>
+    </Definition>
+
+    <!-- Large Grid Class B (Cruise Only) -->
+    <Definition xsi:type="MyObjectBuilder_UpgradeModuleDefinition">
+      <Id>
+        <TypeId>UpgradeModule</TypeId>
+        <SubtypeId>FSDriveLarge</SubtypeId>
+      </Id>
+      <DisplayName>B7 Frameshift Drive</DisplayName>
+      <Icon>Textures\GUI\Icons\Cubes\FSDriveLargeB.dds</Icon>
+      <Description>Standard supercruise-only drive. Only one drive is active at a time per grid.
+Modes: Supercruise
+Top Speed: 50km/s
+Heat Gen Rate: 1/sec per 5MW in use
+Heat Capacity: 2500
+Heat Dissipation: 20/sec</Description>
+      <CubeSize>Large</CubeSize>
+      <BlockTopology>TriangleMesh</BlockTopology>
+      <Size x="3" y="3" z="2" />
+      <ModelOffset x="0" y="0" z="0" />
+      <Model>Models\Cubes\Large\JumpDrive.mwm</Model>
+      <Components>
+        <Component Subtype="SteelPlate" Count="40" />
+        <Component Subtype="MetalGrid" Count="50" />
+        <Component Subtype="GravityGenerator" Count="20" />
+        <Component Subtype="Detector" Count="20" />
+        <Component Subtype="PowerCell" Count="120" />
+        <Component Subtype="Superconductor" Count="1000" />
+        <Component Subtype="Computer" Count="300" />
+        <Component Subtype="Construction" Count="40" />
+        <Component Subtype="SteelPlate" Count="20" />
+      </Components>
+      <CriticalComponent Subtype="Computer" Index="0" />
+      <MountPoints>
+        <MountPoint Side="Top" StartX="0" StartY="0" EndX="3" EndY="2" />
+        <MountPoint Side="Back" StartX="0" StartY="0" EndX="3" EndY="3" />
+        <MountPoint Side="Left" StartX="0" StartY="0" EndX="2" EndY="3" />
+        <MountPoint Side="Front" StartX="0" StartY="0" EndX="3" EndY="3" />
+        <MountPoint Side="Right" StartX="0" StartY="0" EndX="2" EndY="3" />
+        <MountPoint Side="Bottom" StartX="0" StartY="0" EndX="3" EndY="2" Default="true" />
+      </MountPoints>
+      <BuildProgressModels>
+        <Model BuildPercentUpperBound="0.33" File="Models\Cubes\Large\JumpDriveConstruction_1.mwm" />
+        <Model BuildPercentUpperBound="0.66" File="Models\Cubes\Large\JumpDriveConstruction_2.mwm" />
+        <Model BuildPercentUpperBound="1.00" File="Models\Cubes\Large\JumpDriveConstruction_3.mwm" />
+      </BuildProgressModels>
+      <BlockPairName>FSDrive_B</BlockPairName>
+      <MirroringY>Z</MirroringY>
+      <MirroringZ>Y</MirroringZ>
+      <EdgeType>Light</EdgeType>
+			<BuildTimeSeconds>120</BuildTimeSeconds>
+			<DamageEffectName>Damage_Electrical_Damaged</DamageEffectName>
+			<DamagedSound>ParticleElectrical</DamagedSound>
+      <Upgrades></Upgrades>
+      <ResourceSinkGroup>Charging</ResourceSinkGroup>
+      <RequiredPowerInput>32</RequiredPowerInput>
+			<DestroyEffect>Explosion_Warhead_30</DestroyEffect>
+			<DestroySound>WepLrgWarheadExpl</DestroySound>
+      <TargetingGroups>
+				<string>Propulsion</string>
+			</TargetingGroups>
+      <PCU>250</PCU>
+      <IsAirTight>true</IsAirTight>
+    </Definition>
+   
+    <!-- Large Grid Class A (Cruise + Hyperspace) -->
+    <Definition xsi:type="MyObjectBuilder_UpgradeModuleDefinition">
+      <Id>
+        <TypeId>UpgradeModule</TypeId>
+        <SubtypeId>FSDriveLarge_A</SubtypeId>
+      </Id>
+      <DisplayName>A7 Frameshift Drive</DisplayName>
+      <Icon>Textures\GUI\Icons\Cubes\FSDriveLargeA.dds</Icon>
+      <Description>Advanced supercruise + hyperspace drive. Only one drive is active at a time per grid.
+Modes: Supercruise, Hyperspace
+Top Speed: 50km/s
+Heat Gen Rate: 1/sec per 5MW in use
+Heat Capacity: 3000
+Heat Dissipation: 20/sec</Description>
+      <CubeSize>Large</CubeSize>
+      <BlockTopology>TriangleMesh</BlockTopology>
+      <Size x="3" y="3" z="2" />
+      <ModelOffset x="0" y="0" z="0" />
+      <Model>Models\Cubes\Large\JumpDrive.mwm</Model>
+      <Components>
+        <Component Subtype="SteelPlate" Count="40" />
+        <Component Subtype="MetalGrid" Count="50" />
+        <Component Subtype="GravityGenerator" Count="30" />
+        <Component Subtype="Detector" Count="30" />
+        <Component Subtype="PowerCell" Count="180" />
+        <Component Subtype="HyperCapacitor" Count="80" />
+        <Component Subtype="Superconductor" Count="1600" />
+        <Component Subtype="Computer" Count="400" />
+        <Component Subtype="Construction" Count="40" />
+        <Component Subtype="SteelPlate" Count="20" />
+      </Components>
+      <CriticalComponent Subtype="Computer" Index="0" />
+      <MountPoints>
+        <MountPoint Side="Top" StartX="0" StartY="0" EndX="3" EndY="2" />
+        <MountPoint Side="Back" StartX="0" StartY="0" EndX="3" EndY="3" />
+        <MountPoint Side="Left" StartX="0" StartY="0" EndX="2" EndY="3" />
+        <MountPoint Side="Front" StartX="0" StartY="0" EndX="3" EndY="3" />
+        <MountPoint Side="Right" StartX="0" StartY="0" EndX="2" EndY="3" />
+        <MountPoint Side="Bottom" StartX="0" StartY="0" EndX="3" EndY="2" Default="true" />
+      </MountPoints>
+      <BuildProgressModels>
+        <Model BuildPercentUpperBound="0.33" File="Models\Cubes\Large\JumpDriveConstruction_1.mwm" />
+        <Model BuildPercentUpperBound="0.66" File="Models\Cubes\Large\JumpDriveConstruction_2.mwm" />
+        <Model BuildPercentUpperBound="1.00" File="Models\Cubes\Large\JumpDriveConstruction_3.mwm" />
+      </BuildProgressModels>
+      <BlockPairName>FSDrive_A</BlockPairName>
+      <MirroringY>Z</MirroringY>
+      <MirroringZ>Y</MirroringZ>
+      <EdgeType>Light</EdgeType>
+      <BuildTimeSeconds>120</BuildTimeSeconds>
+      <DamageEffectName>Damage_Electrical_Damaged</DamageEffectName>
+      <DamagedSound>ParticleElectrical</DamagedSound>
+      <Upgrades></Upgrades>
+      <ResourceSinkGroup>Charging</ResourceSinkGroup>
+      <RequiredPowerInput>32</RequiredPowerInput>
+      <DestroyEffect>Explosion_Warhead_30</DestroyEffect>
+      <DestroySound>WepLrgWarheadExpl</DestroySound>
+      <TargetingGroups>
+        <string>Propulsion</string>
+      </TargetingGroups>
+      <PCU>250</PCU>
+      <IsAirTight>true</IsAirTight>
+    </Definition> 
+    
+    <!-- Large Grid Class B Reskin (Cruise Only) -->
+    <Definition xsi:type="MyObjectBuilder_UpgradeModuleDefinition">
+      <Id>
+        <TypeId>UpgradeModule</TypeId>
+        <SubtypeId>FSDriveLargeReskin</SubtypeId>
+      </Id>
+      <DisplayName>B7-B Frameshift Drive</DisplayName>
+			<Icon>Textures\GUI\Icons\Cubes\JumpDriveReskinB.dds</Icon>
+      <Description>Standard supercruise-only drive with a custom frame. Only one drive is active at a time per grid.
+Modes: Supercruise
+Top Speed: 50km/s
+Heat Gen Rate: 1/sec per 5MW in use
+Heat Capacity: 2500
+Heat Dissipation: 20/sec</Description>
+      <CubeSize>Large</CubeSize>
+      <BlockTopology>TriangleMesh</BlockTopology>
+			<Size x="3" y="2" z="3" />
+      <ModelOffset x="0" y="0" z="0" />
+			<Model>Models\Cubes\Large\JumpDriveReskin.mwm</Model>
+      <Components>
+        <Component Subtype="SteelPlate" Count="40" />
+        <Component Subtype="MetalGrid" Count="50" />
+        <Component Subtype="GravityGenerator" Count="20" />
+        <Component Subtype="Detector" Count="20" />
+        <Component Subtype="PowerCell" Count="120" />
+        <Component Subtype="Superconductor" Count="1000" />
+        <Component Subtype="Computer" Count="300" />
+        <Component Subtype="Construction" Count="40" />
+        <Component Subtype="SteelPlate" Count="20" />
+      </Components>
+      <CriticalComponent Subtype="Computer" Index="0" />
+			<MountPoints>
+				<MountPoint Side="Top" StartX="0" StartY="0.3" EndX="3" EndY="2.7" />
+				<MountPoint Side="Bottom" StartX="0" StartY="0.3" EndX="3" EndY="2.7" Default="true" />
+				<MountPoint Side="Front" StartX="0" StartY="0.3" EndX="0.6" EndY="1.7" />
+				<MountPoint Side="Front" StartX="2.4" StartY="0.3" EndX="3" EndY="1.7" />
+				<MountPoint Side="Front" StartX="0.6" StartY="0.3" EndX="2.4" EndY="1.1" />
+				<MountPoint Side="Back" StartX="0" StartY="0.3" EndX="0.6" EndY="1.7" />
+				<MountPoint Side="Back" StartX="2.4" StartY="0.3" EndX="3" EndY="1.7" />
+				<MountPoint Side="Back" StartX="0.6" StartY="0.3" EndX="2.4" EndY="1.1" />
+				<MountPoint Side="Left" StartX="0.3" StartY="0" EndX="2.7" EndY="2" />
+				<MountPoint Side="Left" StartX="0" StartY="0.3" EndX="3" EndY="1.7" />
+				<MountPoint Side="Right" StartX="0.3" StartY="0" EndX="2.7" EndY="0.2" />
+				<MountPoint Side="Right" StartX="0.3" StartY="1.8" EndX="2.7" EndY="2" />
+				<MountPoint Side="Right" StartX="0" StartY="0.3" EndX="0.2" EndY="1.7" />
+				<MountPoint Side="Right" StartX="2.8" StartY="0.3" EndX="3" EndY="1.7" />
+				<MountPoint Side="Right" StartX="1.1" StartY="0.6" EndX="1.9" EndY="1.4" />
+			</MountPoints>
+			<BuildProgressModels>
+				<Model BuildPercentUpperBound="0.33" File="Models\Cubes\Large\JumpDriveReskinConstruction_1.mwm" />
+				<Model BuildPercentUpperBound="0.66" File="Models\Cubes\Large\JumpDriveReskinConstruction_2.mwm" />
+				<Model BuildPercentUpperBound="1.00" File="Models\Cubes\Large\JumpDriveReskinConstruction_3.mwm" />
+			</BuildProgressModels>
+      <BlockPairName>FSDriveReskin</BlockPairName>
+			<MirroringY>X</MirroringY>
+			<MirroringX>Y</MirroringX>
+      <EdgeType>Light</EdgeType>
+			<BuildTimeSeconds>120</BuildTimeSeconds>
+			<DamageEffectName>Damage_Electrical_Damaged</DamageEffectName>
+			<DamagedSound>ParticleElectrical</DamagedSound>
+      <ResourceSinkGroup>Charging</ResourceSinkGroup>
+      <Upgrades></Upgrades>
+      <RequiredPowerInput>32</RequiredPowerInput>
+			<DestroyEffect>Explosion_Warhead_30</DestroyEffect>
+			<DestroySound>WepLrgWarheadExpl</DestroySound>
+      <TargetingGroups>
+				<string>Propulsion</string>
+			</TargetingGroups>
+      <PCU>250</PCU>
+			<DLC>CoreSystems</DLC>
+    </Definition>
+
+    <!-- Large Grid Class A Reskin (Cruise + Hyperspace) -->
+    <Definition xsi:type="MyObjectBuilder_UpgradeModuleDefinition">
+      <Id>
+        <TypeId>UpgradeModule</TypeId>
+        <SubtypeId>FSDriveLargeReskin_A</SubtypeId>
+      </Id>
+      <DisplayName>A7-B Frameshift Drive</DisplayName>
+      <Icon>Textures\GUI\Icons\Cubes\JumpDriveReskinA.dds</Icon>
+      <Description>Advanced supercruise + hyperspace drive with a custom frame. Only one drive is active at a time per grid.
+Modes: Supercruise, Hyperspace
+Top Speed: 50km/s
+Heat Gen Rate: 1/sec per 5MW in use
+Heat Capacity: 3000
+Heat Dissipation: 20/sec</Description>
+      <CubeSize>Large</CubeSize>
+      <BlockTopology>TriangleMesh</BlockTopology>
+      <Size x="3" y="2" z="3" />
+      <ModelOffset x="0" y="0" z="0" />
+      <Model>Models\Cubes\Large\JumpDriveReskin.mwm</Model>
+      <Components>
+        <Component Subtype="SteelPlate" Count="40" />
+        <Component Subtype="MetalGrid" Count="50" />
+        <Component Subtype="GravityGenerator" Count="30" />
+        <Component Subtype="Detector" Count="30" />
+        <Component Subtype="PowerCell" Count="180" />
+        <Component Subtype="HyperCapacitor" Count="80" />
+        <Component Subtype="Superconductor" Count="1600" />
+        <Component Subtype="Computer" Count="400" />
+        <Component Subtype="Construction" Count="40" />
+        <Component Subtype="SteelPlate" Count="20" />
+      </Components>
+      <CriticalComponent Subtype="Computer" Index="0" />
+      <MountPoints>
+        <MountPoint Side="Top" StartX="0" StartY="0.3" EndX="3" EndY="2.7" />
+        <MountPoint Side="Bottom" StartX="0" StartY="0.3" EndX="3" EndY="2.7" Default="true" />
+        <MountPoint Side="Front" StartX="0" StartY="0.3" EndX="0.6" EndY="1.7" />
+        <MountPoint Side="Front" StartX="2.4" StartY="0.3" EndX="3" EndY="1.7" />
+        <MountPoint Side="Front" StartX="0.6" StartY="0.3" EndX="2.4" EndY="1.1" />
+        <MountPoint Side="Back" StartX="0" StartY="0.3" EndX="0.6" EndY="1.7" />
+        <MountPoint Side="Back" StartX="2.4" StartY="0.3" EndX="3" EndY="1.7" />
+        <MountPoint Side="Back" StartX="0.6" StartY="0.3" EndX="2.4" EndY="1.1" />
+        <MountPoint Side="Left" StartX="0.3" StartY="0" EndX="2.7" EndY="2" />
+        <MountPoint Side="Left" StartX="0" StartY="0.3" EndX="3" EndY="1.7" />
+        <MountPoint Side="Right" StartX="0.3" StartY="0" EndX="2.7" EndY="0.2" />
+        <MountPoint Side="Right" StartX="0.3" StartY="1.8" EndX="2.7" EndY="2" />
+        <MountPoint Side="Right" StartX="0" StartY="0.3" EndX="0.2" EndY="1.7" />
+        <MountPoint Side="Right" StartX="2.8" StartY="0.3" EndX="3" EndY="1.7" />
+        <MountPoint Side="Right" StartX="1.1" StartY="0.6" EndX="1.9" EndY="1.4" />
+      </MountPoints>
+      <BuildProgressModels>
+        <Model BuildPercentUpperBound="0.33" File="Models\Cubes\Large\JumpDriveReskinConstruction_1.mwm" />
+        <Model BuildPercentUpperBound="0.66" File="Models\Cubes\Large\JumpDriveReskinConstruction_2.mwm" />
+        <Model BuildPercentUpperBound="1.00" File="Models\Cubes\Large\JumpDriveReskinConstruction_3.mwm" />
+      </BuildProgressModels>
+      <BlockPairName>FSDriveReskin_A</BlockPairName>
+      <MirroringY>X</MirroringY>
+      <MirroringX>Y</MirroringX>
+      <EdgeType>Light</EdgeType>
+      <BuildTimeSeconds>120</BuildTimeSeconds>
+      <DamageEffectName>Damage_Electrical_Damaged</DamageEffectName>
+      <DamagedSound>ParticleElectrical</DamagedSound>
+      <ResourceSinkGroup>Charging</ResourceSinkGroup>
+      <Upgrades></Upgrades>
+      <RequiredPowerInput>32</RequiredPowerInput>
+      <DestroyEffect>Explosion_Warhead_30</DestroyEffect>
+      <DestroySound>WepLrgWarheadExpl</DestroySound>
+      <TargetingGroups>
+        <string>Propulsion</string>
+      </TargetingGroups>
+      <PCU>250</PCU>
+      <DLC>CoreSystems</DLC>
+    </Definition>
+
+    <!-- Large Grid Prototech Class A (Cruise + Hyperspace) -->
+    <Definition xsi:type="MyObjectBuilder_UpgradeModuleDefinition">
+      <Id>
+        <TypeId>UpgradeModule</TypeId>
+        <SubtypeId>PrototechFSDriveLarge</SubtypeId>
+      </Id>
+      <DisplayName>Prototech A77 Frameshift Drive</DisplayName>
+      <Icon>Textures\GUI\Icons\Cubes\PrototechFSDriveLargeA.dds</Icon>
+      <Description>Prototech-outfitted high performance drive. Only one drive is active at a time per grid.
+Modes: Supercruise, Hyperspace
+Top Speed: 50km/s
+Heat Gen Rate: 1/sec per 7.5MW in use
+Heat Capacity: 3500
+Heat Dissipation: 20/sec</Description>
+      <CubeSize>Large</CubeSize>
+      <BlockTopology>TriangleMesh</BlockTopology>
+      <Size x="3" y="3" z="3" />
+      <Center x="1" y="0" z="1" />
+      <ModelOffset x="0" y="0" z="0" />
+      <Model>Models\Cubes\Large\Prototech_JumpDrive.mwm</Model>
+      <Components>
+        <Component Subtype="PrototechFrame" Count="1">
+          <DeconstructId>
+            <TypeId>Ingot</TypeId>
+            <SubtypeId>PrototechScrap</SubtypeId>
+          </DeconstructId>
+        </Component>
+        <Component Subtype="MetalGrid" Count="80" />
+        <Component Subtype="GravityGenerator" Count="50" />
+        <Component Subtype="Detector" Count="40" />
+        <Component Subtype="PrototechCapacitor" Count="40">
+            <DeconstructId>
+            <TypeId>Ingot</TypeId>
+            <SubtypeId>PrototechScrap</SubtypeId>
+          </DeconstructId>
+        </Component>
+        <Component Subtype="Superconductor" Count="2000" />
+        <Component Subtype="PrototechCircuitry" Count="20">
+          <DeconstructId>
+            <TypeId>Ingot</TypeId>
+            <SubtypeId>PrototechScrap</SubtypeId>
+          </DeconstructId>
+        </Component>
+        <Component Subtype="Computer" Count="400" />
+        <Component Subtype="Construction" Count="120" />
+        <Component Subtype="SteelPlate" Count="100" />
+      </Components>
+      <CriticalComponent Subtype="Computer" Index="0" />
+      <MountPoints>
+        <MountPoint Side="Top" StartX="0" StartY="0" EndX="3" EndY="2" />
+        <MountPoint Side="Back" StartX="0" StartY="0" EndX="3" EndY="3" />
+        <MountPoint Side="Left" StartX="0" StartY="0" EndX="2" EndY="3" />
+        <MountPoint Side="Front" StartX="0" StartY="0" EndX="3" EndY="3" />
+        <MountPoint Side="Right" StartX="0" StartY="0" EndX="2" EndY="3" />
+        <MountPoint Side="Bottom" StartX="0" StartY="0" EndX="3" EndY="2" Default="true" />
+      </MountPoints>
+      <BuildProgressModels>
+        <Model BuildPercentUpperBound="0.33" File="Models\Cubes\Large\Prototech_JumpDrive_Construction_1.mwm" />
+        <Model BuildPercentUpperBound="0.66" File="Models\Cubes\Large\Prototech_JumpDrive_Construction_2.mwm" />
+        <Model BuildPercentUpperBound="1.00" File="Models\Cubes\Large\Prototech_JumpDrive_Construction_3.mwm" />
+      </BuildProgressModels>
+      <BlockPairName>PrototechFSDrive_A</BlockPairName>
+      <MirroringY>Z</MirroringY>
+      <MirroringZ>Y</MirroringZ>
+      <EdgeType>Light</EdgeType>
+			<BuildTimeSeconds>120</BuildTimeSeconds>
+			<DamageEffectName>Damage_Electrical_Damaged</DamageEffectName>
+			<DamagedSound>ParticleElectrical</DamagedSound>
+      <Upgrades></Upgrades>
+      <ResourceSinkGroup>Charging</ResourceSinkGroup>
+      <RequiredPowerInput>32</RequiredPowerInput>
+			<DestroyEffect>Explosion_Warhead_30</DestroyEffect>
+			<DestroySound>WepLrgWarheadExpl</DestroySound>
+      <TargetingGroups>
+				<string>Propulsion</string>
+			</TargetingGroups>
+      <PCU>250</PCU>
+      <IsAirTight>true</IsAirTight>
+    </Definition>
+
+    <!-- Large Grid Prototech Class S (Cruise + Hyperspace) -->
+    <Definition xsi:type="MyObjectBuilder_UpgradeModuleDefinition">
+      <Id>
+        <TypeId>UpgradeModule</TypeId>
+        <SubtypeId>PrototechFSDriveLarge_S</SubtypeId>
+      </Id>
+      <DisplayName>Prototech S77 Frameshift Drive</DisplayName>
+      <Icon>Textures\GUI\Icons\Cubes\PrototechFSDriveLargeS.dds</Icon>
+      <Description>Prototech-outfitted drive with extreme performance. Only one drive is active at a time per grid.
+Modes: Supercruise, Hyperspace
+Top Speed: 50km/s
+Heat Gen Rate: 1/sec per 10MW in use
+Heat Capacity: 4000
+Heat Dissipation: 20/sec</Description>
+      <CubeSize>Large</CubeSize>
+      <BlockTopology>TriangleMesh</BlockTopology>
+      <Size x="3" y="3" z="3" />
+      <Center x="1" y="0" z="1" />
+      <ModelOffset x="0" y="0" z="0" />
+      <Model>Models\Cubes\Large\Prototech_JumpDrive.mwm</Model>
+      <Components>
+        <Component Subtype="PrototechFrame" Count="1">
+          <DeconstructId>
+            <TypeId>Ingot</TypeId>
+            <SubtypeId>PrototechScrap</SubtypeId>
+          </DeconstructId>
+        </Component>
+        <Component Subtype="MetalGrid" Count="80" />
+        <Component Subtype="GravityGenerator" Count="80" />
+        <Component Subtype="Detector" Count="50" />
+        <Component Subtype="PrototechCapacitor" Count="60">
+          <DeconstructId>
+            <TypeId>Ingot</TypeId>
+            <SubtypeId>PrototechScrap</SubtypeId>
+          </DeconstructId>
+        </Component>
+        <Component Subtype="Superconductor" Count="2500" />
+        <Component Subtype="PrototechCircuitry" Count="30">
+          <DeconstructId>
+            <TypeId>Ingot</TypeId>
+            <SubtypeId>PrototechScrap</SubtypeId>
+          </DeconstructId>
+        </Component>
+        <Component Subtype="Computer" Count="450" />
+        <Component Subtype="Construction" Count="120" />
+        <Component Subtype="SteelPlate" Count="100" />
+      </Components>
+      <CriticalComponent Subtype="Computer" Index="0" />
+      <MountPoints>
+        <MountPoint Side="Top" StartX="0" StartY="0" EndX="3" EndY="2" />
+        <MountPoint Side="Back" StartX="0" StartY="0" EndX="3" EndY="3" />
+        <MountPoint Side="Left" StartX="0" StartY="0" EndX="2" EndY="3" />
+        <MountPoint Side="Front" StartX="0" StartY="0" EndX="3" EndY="3" />
+        <MountPoint Side="Right" StartX="0" StartY="0" EndX="2" EndY="3" />
+        <MountPoint Side="Bottom" StartX="0" StartY="0" EndX="3" EndY="2" Default="true" />
+      </MountPoints>
+      <BuildProgressModels>
+        <Model BuildPercentUpperBound="0.33" File="Models\Cubes\Large\Prototech_JumpDrive_Construction_1.mwm" />
+        <Model BuildPercentUpperBound="0.66" File="Models\Cubes\Large\Prototech_JumpDrive_Construction_2.mwm" />
+        <Model BuildPercentUpperBound="1.00" File="Models\Cubes\Large\Prototech_JumpDrive_Construction_3.mwm" />
+      </BuildProgressModels>
+      <BlockPairName>PrototechFSDrive_S</BlockPairName>
+      <MirroringY>Z</MirroringY>
+      <MirroringZ>Y</MirroringZ>
+      <EdgeType>Light</EdgeType>
+      <BuildTimeSeconds>120</BuildTimeSeconds>
+      <DamageEffectName>Damage_Electrical_Damaged</DamageEffectName>
+      <DamagedSound>ParticleElectrical</DamagedSound>
+      <Upgrades></Upgrades>
+      <ResourceSinkGroup>Charging</ResourceSinkGroup>
+      <RequiredPowerInput>32</RequiredPowerInput>
+      <DestroyEffect>Explosion_Warhead_30</DestroyEffect>
+      <DestroySound>WepLrgWarheadExpl</DestroySound>
+      <TargetingGroups>
+        <string>Propulsion</string>
+      </TargetingGroups>
+      <PCU>250</PCU>
+      <IsAirTight>true</IsAirTight>
+    </Definition>
+
+    <!-- Small Grid Prototech Class A (Cruise + Hyperspace) -->
+    <Definition xsi:type="MyObjectBuilder_UpgradeModuleDefinition">
+      <Id>
+        <TypeId>UpgradeModule</TypeId>
+        <SubtypeId>PrototechFSDriveSmall</SubtypeId>
+      </Id>
+      <DisplayName>Prototech A55 Frameshift Drive</DisplayName>
+      <Icon>Textures\GUI\Icons\Cubes\PrototechFSDriveSmallA.dds</Icon>
+      <Description>Compact version of the A77 Prototech drive. Only one drive is active at a time per grid.
+Modes: Supercruise, Hyperspace
+Top Speed: 50km/s
+Heat Gen Rate: 1/sec per 7.5MW in use
+Heat Capacity: 700
+Heat Dissipation: 4/sec</Description>
+      <CubeSize>Small</CubeSize>
+      <BlockTopology>TriangleMesh</BlockTopology>
+      <Size x="3" y="3" z="4" />
+      <Center x="1" y="0" z="1" />
+      <ModelOffset x="0" y="0" z="0" />
+      <Model>Models\Cubes\Small\Prototech_JumpDrive.mwm</Model>
+      <Components>
+        <Component Subtype="PrototechFrame" Count="1">
+          <DeconstructId>
+           <TypeId>Ingot</TypeId>
+            <SubtypeId>PrototechScrap</SubtypeId>
+          </DeconstructId>
+        </Component>
+        <Component Subtype="MetalGrid" Count="40" />
+        <Component Subtype="GravityGenerator" Count="40" />
+        <Component Subtype="Detector" Count="30" />
+        <Component Subtype="PrototechCapacitor" Count="30">
+            <DeconstructId>
+            <TypeId>Ingot</TypeId>
+            <SubtypeId>PrototechScrap</SubtypeId>
+          </DeconstructId>
+        </Component>
+        <Component Subtype="Superconductor" Count="1000" />
+        <Component Subtype="PrototechCircuitry" Count="20">
+          <DeconstructId>
+            <TypeId>Ingot</TypeId>
+            <SubtypeId>PrototechScrap</SubtypeId>
+          </DeconstructId>
+        </Component>
+        <Component Subtype="Computer" Count="250" />
+        <Component Subtype="Construction" Count="40" />
+        <Component Subtype="SteelPlate" Count="20" />
+      </Components>
+      <CriticalComponent Subtype="Computer" Index="0" />
+      <MountPoints>
+        <MountPoint Side="Top" StartX="0" StartY="0" EndX="3" EndY="2" />
+        <MountPoint Side="Back" StartX="0" StartY="0" EndX="3" EndY="3" />
+        <MountPoint Side="Left" StartX="0" StartY="0" EndX="2" EndY="3" />
+        <MountPoint Side="Front" StartX="0" StartY="0" EndX="3" EndY="3" />
+        <MountPoint Side="Right" StartX="0" StartY="0" EndX="2" EndY="3" />
+        <MountPoint Side="Bottom" StartX="0" StartY="0" EndX="3" EndY="2" Default="true" />
+      </MountPoints>
+      <BuildProgressModels>
+        <Model BuildPercentUpperBound="0.5" File="Models\Cubes\Small\Prototech_JumpDrive_Construction_1.mwm" />
+        <Model BuildPercentUpperBound="1.00" File="Models\Cubes\Small\Prototech_JumpDrive_Construction_2.mwm" />
+      </BuildProgressModels>
+      <BlockPairName>PrototechFSDrive_A</BlockPairName>
+      <MirroringY>Z</MirroringY>
+      <MirroringZ>Y</MirroringZ>
+      <EdgeType>Light</EdgeType>
+			<BuildTimeSeconds>60</BuildTimeSeconds>
+			<DamageEffectName>Damage_Electrical_Damaged</DamageEffectName>
+			<DamagedSound>ParticleElectrical</DamagedSound>
+      <Upgrades></Upgrades>
+      <ResourceSinkGroup>Charging</ResourceSinkGroup>
+      <RequiredPowerInput>32</RequiredPowerInput>
+			<DestroyEffect>Explosion_Warhead_30</DestroyEffect>
+			<DestroySound>WepLrgWarheadExpl</DestroySound>
+      <TargetingGroups>
+				<string>Propulsion</string>
+			</TargetingGroups>
+      <PCU>250</PCU>
+      <IsAirTight>true</IsAirTight>
+    </Definition>
+
+    <!-- Small Grid Prototech Class S (Cruise + Hyperspace) -->
+    <Definition xsi:type="MyObjectBuilder_UpgradeModuleDefinition">
+      <Id>
+        <TypeId>UpgradeModule</TypeId>
+        <SubtypeId>PrototechFSDriveSmall_S</SubtypeId>
+      </Id>
+      <DisplayName>Prototech S55 Frameshift Drive</DisplayName>
+      <Icon>Textures\GUI\Icons\Cubes\PrototechFSDriveSmallS.dds</Icon>
+      <Description>Compact version of the S77 Prototech drive. Only one drive is active at a time per grid.
+Modes: Supercruise, Hyperspace
+Top Speed: 50km/s
+Heat Gen Rate: 1/sec per 10MW in use
+Heat Capacity: 800
+Heat Dissipation: 4/sec</Description>
+      <CubeSize>Small</CubeSize>
+      <BlockTopology>TriangleMesh</BlockTopology>
+      <Size x="3" y="3" z="4" />
+      <Center x="1" y="0" z="1" />
+      <ModelOffset x="0" y="0" z="0" />
+      <Model>Models\Cubes\Small\Prototech_JumpDrive.mwm</Model>
+      <Components>
+        <Component Subtype="PrototechFrame" Count="1">
+          <DeconstructId>
+            <TypeId>Ingot</TypeId>
+            <SubtypeId>PrototechScrap</SubtypeId>
+          </DeconstructId>
+        </Component>
+        <Component Subtype="MetalGrid" Count="40" />
+        <Component Subtype="GravityGenerator" Count="50" />
+        <Component Subtype="Detector" Count="40" />
+        <Component Subtype="PrototechCapacitor" Count="45">
+          <DeconstructId>
+            <TypeId>Ingot</TypeId>
+            <SubtypeId>PrototechScrap</SubtypeId>
+          </DeconstructId>
+        </Component>
+        <Component Subtype="Superconductor" Count="1500" />
+        <Component Subtype="PrototechCircuitry" Count="30">
+          <DeconstructId>
+            <TypeId>Ingot</TypeId>
+            <SubtypeId>PrototechScrap</SubtypeId>
+          </DeconstructId>
+        </Component>
+        <Component Subtype="Computer" Count="350" />
+        <Component Subtype="Construction" Count="40" />
+        <Component Subtype="SteelPlate" Count="20" />
+      </Components>
+      <CriticalComponent Subtype="Computer" Index="0" />
+      <MountPoints>
+        <MountPoint Side="Top" StartX="0" StartY="0" EndX="3" EndY="2" />
+        <MountPoint Side="Back" StartX="0" StartY="0" EndX="3" EndY="3" />
+        <MountPoint Side="Left" StartX="0" StartY="0" EndX="2" EndY="3" />
+        <MountPoint Side="Front" StartX="0" StartY="0" EndX="3" EndY="3" />
+        <MountPoint Side="Right" StartX="0" StartY="0" EndX="2" EndY="3" />
+        <MountPoint Side="Bottom" StartX="0" StartY="0" EndX="3" EndY="2" Default="true" />
+      </MountPoints>
+      <BuildProgressModels>
+        <Model BuildPercentUpperBound="0.5" File="Models\Cubes\Small\Prototech_JumpDrive_Construction_1.mwm" />
+        <Model BuildPercentUpperBound="1.00" File="Models\Cubes\Small\Prototech_JumpDrive_Construction_2.mwm" />
+      </BuildProgressModels>
+      <BlockPairName>PrototechFSDrive_S</BlockPairName>
+      <MirroringY>Z</MirroringY>
+      <MirroringZ>Y</MirroringZ>
+      <EdgeType>Light</EdgeType>
+      <BuildTimeSeconds>60</BuildTimeSeconds>
+      <DamageEffectName>Damage_Electrical_Damaged</DamageEffectName>
+      <DamagedSound>ParticleElectrical</DamagedSound>
+      <Upgrades></Upgrades>
+      <ResourceSinkGroup>Charging</ResourceSinkGroup>
+      <RequiredPowerInput>32</RequiredPowerInput>
+      <DestroyEffect>Explosion_Warhead_30</DestroyEffect>
+      <DestroySound>WepLrgWarheadExpl</DestroySound>
+      <TargetingGroups>
+        <string>Propulsion</string>
+      </TargetingGroups>
+      <PCU>250</PCU>
+      <IsAirTight>true</IsAirTight>
+    </Definition>
+
+    <!-- Large Grid Capital Class S99 (Hyperspace Only) -->
+    <Definition xsi:type="MyObjectBuilder_UpgradeModuleDefinition">
+      <Id>
+        <TypeId>UpgradeModule</TypeId>
+        <SubtypeId>PrototechFSDriveCapital</SubtypeId>
+      </Id>
+      <DisplayName>Prototech S99 Capital Frameshift Drive</DisplayName>
+      <Icon>Textures\GUI\Icons\Cubes\PrototechFSDriveLargeS9.dds</Icon>
+      <Description>Powerful hyperspace-only Prototech drive engineered for capital class vessels. Only one drive is active at a time per grid.
+Modes: Hyperspace
+Jump Range: 500km - 40,000km
+Spool-up Charge: 48s
+Heat Capacity: 4000
+Heat Dissipation: 20/sec</Description>
+      <CubeSize>Large</CubeSize>
+      <BlockTopology>TriangleMesh</BlockTopology>
+      <Size x="3" y="3" z="3" />
+      <Center x="1" y="0" z="1" />
+      <ModelOffset x="0" y="0" z="0" />
+      <Model>Models\Cubes\Large\Prototech_JumpDrive.mwm</Model>
+      <Components>
+        <Component Subtype="PrototechFrame" Count="1">
+          <DeconstructId>
+            <TypeId>Ingot</TypeId>
+            <SubtypeId>PrototechScrap</SubtypeId>
+          </DeconstructId>
+        </Component>
+        <Component Subtype="MetalGrid" Count="80" />
+        <Component Subtype="GravityGenerator" Count="100" />
+        <Component Subtype="Detector" Count="60" />
+        <Component Subtype="PrototechCapacitor" Count="80">
+          <DeconstructId>
+            <TypeId>Ingot</TypeId>
+            <SubtypeId>PrototechScrap</SubtypeId>
+          </DeconstructId>
+        </Component>
+        <Component Subtype="Superconductor" Count="4000" />
+        <Component Subtype="PrototechCircuitry" Count="40">
+          <DeconstructId>
+            <TypeId>Ingot</TypeId>
+            <SubtypeId>PrototechScrap</SubtypeId>
+          </DeconstructId>
+        </Component>
+        <Component Subtype="Computer" Count="500" />
+        <Component Subtype="Construction" Count="120" />
+        <Component Subtype="SteelPlate" Count="100" />
+      </Components>
+      <CriticalComponent Subtype="Computer" Index="0" />
+      <MountPoints>
+        <MountPoint Side="Top" StartX="0" StartY="0" EndX="3" EndY="2" />
+        <MountPoint Side="Back" StartX="0" StartY="0" EndX="3" EndY="3" />
+        <MountPoint Side="Left" StartX="0" StartY="0" EndX="2" EndY="3" />
+        <MountPoint Side="Front" StartX="0" StartY="0" EndX="3" EndY="3" />
+        <MountPoint Side="Right" StartX="0" StartY="0" EndX="2" EndY="3" />
+        <MountPoint Side="Bottom" StartX="0" StartY="0" EndX="3" EndY="2" Default="true" />
+      </MountPoints>
+      <BuildProgressModels>
+        <Model BuildPercentUpperBound="0.33" File="Models\Cubes\Large\Prototech_JumpDrive_Construction_1.mwm" />
+        <Model BuildPercentUpperBound="0.66" File="Models\Cubes\Large\Prototech_JumpDrive_Construction_2.mwm" />
+        <Model BuildPercentUpperBound="1.00" File="Models\Cubes\Large\Prototech_JumpDrive_Construction_3.mwm" />
+      </BuildProgressModels>
+      <BlockPairName>PrototechFSDrive_S99</BlockPairName>
+      <MirroringY>Z</MirroringY>
+      <MirroringZ>Y</MirroringZ>
+      <EdgeType>Light</EdgeType>
+      <BuildTimeSeconds>240</BuildTimeSeconds>
+      <DamageEffectName>Damage_Electrical_Damaged</DamageEffectName>
+      <DamagedSound>ParticleElectrical</DamagedSound>
+      <Upgrades></Upgrades>
+      <ResourceSinkGroup>Charging</ResourceSinkGroup>
+      <RequiredPowerInput>32</RequiredPowerInput>
+      <DestroyEffect>Explosion_Warhead_30</DestroyEffect>
+      <DestroySound>WepLrgWarheadExpl</DestroySound>
+      <TargetingGroups>
+        <string>Propulsion</string>
+      </TargetingGroups>
+      <PCU>500</PCU>
+      <IsAirTight>true</IsAirTight>
+    </Definition>
+    
+    </CubeBlocks>
+</Definitions>

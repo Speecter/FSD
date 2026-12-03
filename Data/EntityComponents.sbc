@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Definitions xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <EntityComponents>
+
+    <EntityComponent xsi:type="MyObjectBuilder_ModStorageComponentDefinition">
+      <Id>
+        <TypeId>ModStorageComponent</TypeId>
+        <SubtypeId>EliteDangerousFSDSupercruise</SubtypeId>
+      </Id>
+      <RegisteredStorageGuids>
+        <guid>4A911765-7489-4D2A-885E-5CE20BBE8D71</guid><!-- Hyperdictor Capacitor-->
+        <guid>B6E1C3A2-5D47-4F0A-9C8E-2A7D1F3B6E50</guid><!--Hyperdrive Capacitor-->
+      </RegisteredStorageGuids>
+    </EntityComponent>
+
+    <!--Jump signature settings for hyperdrive jumps-->
+    <EntityComponent xsi:type="MyObjectBuilder_InventoryComponentDefinition">
+      <Id>
+        <TypeId>Inventory</TypeId>
+        <SubtypeId>FSDJumpSignature</SubtypeId>
+      </Id>
+      <Description>
+        [JumpSignatureMinMass:2000000]
+        [JumpSignatureMaxMass:5000000]
+        [JumpSignatureMinJumpDistance:50000]
+        [JumpSignatureMaxJumpDistance:500000]
+        [JumpSignatureMinBroadcastRange:25000]
+        [JumpSignatureMaxBroadcastRange:500000]
+        [JumpSignatureRequirePlayerInRange:true]
+        [JumpSignatureGPSColor:215,60,60]
+        [JumpSignatureGPSAudioCue:ArcHudGPSNotification3]
+        [JumpSignatureGPSLifetime:300]
+      </Description>
+    </EntityComponent>
+
+  </EntityComponents>
+</Definitions>

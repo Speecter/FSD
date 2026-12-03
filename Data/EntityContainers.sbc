@@ -1,0 +1,31 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Definitions xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <EntityContainers>
+
+    <!--Spinny bits for B7-B and A7-B-->
+        <Container>
+            <Id>
+                <TypeId>UpgradeModule</TypeId>
+                <SubtypeId>FSDriveLargeReskin</SubtypeId>
+            </Id>
+            <DefaultComponents>
+                <Component BuilderType="MyObjectBuilder_RotatingSubpartComponent" SubtypeId="JumpDriveSubpartRotator1" ForceCreate="true"/>
+                <Component BuilderType="MyObjectBuilder_RotatingSubpartComponent" SubtypeId="JumpDriveSubpartRotator2" ForceCreate="true"/>
+                <Component BuilderType="MyObjectBuilder_AnimationSpeedComponent" SubtypeId="LargeJdAnimationBooster" ForceCreate="true"/>
+            </DefaultComponents>
+        </Container>
+
+        <Container>
+            <Id>
+                <TypeId>UpgradeModule</TypeId>
+                <SubtypeId>FSDriveLargeReskin_A</SubtypeId>
+            </Id>
+            <DefaultComponents>
+                <Component BuilderType="MyObjectBuilder_RotatingSubpartComponent" SubtypeId="JumpDriveSubpartRotator1" ForceCreate="true"/>
+                <Component BuilderType="MyObjectBuilder_RotatingSubpartComponent" SubtypeId="JumpDriveSubpartRotator2" ForceCreate="true"/>
+                <Component BuilderType="MyObjectBuilder_AnimationSpeedComponent" SubtypeId="LargeJdAnimationBooster" ForceCreate="true"/>
+            </DefaultComponents>
+        </Container>
+
+    </EntityContainers>
+</Definitions>

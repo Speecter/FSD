@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Definitions xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <CategoryClasses>
+
+    <Category xsi:type="MyObjectBuilder_GuiBlockCategoryDefinition">
+      <Id>
+        <TypeId>GuiBlockCategoryDefinition</TypeId>
+        <SubtypeId />
+      </Id>
+      <DisplayName>DisplayName_Category_LargeBlocks</DisplayName>
+      <Name>LargeBlocks</Name>
+      <StrictSearch>true</StrictSearch>
+      <ItemIds>
+        <string>UpgradeModule/FSDriveLarge</string>
+        <string>UpgradeModule/FSDriveLarge_A</string>
+        <string>UpgradeModule/FSDriveLargeReskin</string>
+        <string>UpgradeModule/FSDriveLargeReskin_A</string>
+
+        <string>UpgradeModule/PrototechFSDriveLarge</string>
+        <string>UpgradeModule/PrototechFSDriveLarge_S</string>
+        <string>UpgradeModule/PrototechFSDriveCapital</string>
+        
+        <string>UpgradeModule/HeatSinkLarge</string>
+        <string>UpgradeModule/HeatSinkVentLarge</string>
+
+        <string>UpgradeModule/HyperdictorLarge</string>
+      </ItemIds>
+    </Category>
+
+    <Category xsi:type="MyObjectBuilder_GuiBlockCategoryDefinition">
+      <Id>
+        <TypeId>GuiBlockCategoryDefinition</TypeId>
+        <SubtypeId />
+      </Id>
+      <DisplayName>DisplayName_Category_SmallBlocks</DisplayName>
+      <Name>SmallBlocks</Name>
+      <StrictSearch>true</StrictSearch>
+      <ItemIds>
+        <string>UpgradeModule/FSDriveSmall</string>
+        <string>UpgradeModule/FSDriveSmall_A</string>
+
+        <string>UpgradeModule/PrototechFSDriveSmall</string>
+        <string>UpgradeModule/PrototechFSDriveSmall_S</string>
+
+        <string>UpgradeModule/HeatSinkSmall</string>
+        <string>UpgradeModule/HeatSinkVentSmall</string>
+      </ItemIds>
+    </Category>
+
+  </CategoryClasses>
+</Definitions>

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Definitions xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <BlockVariantGroups>
+
+    <BlockVariantGroup>
+      <Id Type="MyObjectBuilder_BlockVariantGroup" Subtype="WarpFSDGroup" />
+      <Blocks>
+        <Block Type="MyObjectBuilder_UpgradeModule" Subtype="FSDriveLarge" />
+        <Block Type="MyObjectBuilder_UpgradeModule" Subtype="FSDriveSmall" />
+        <Block Type="MyObjectBuilder_UpgradeModule" Subtype="FSDriveLarge_A" />
+        <Block Type="MyObjectBuilder_UpgradeModule" Subtype="FSDriveSmall_A" />
+
+        <Block Type="MyObjectBuilder_UpgradeModule" Subtype="FSDriveLargeReskin" />
+        <Block Type="MyObjectBuilder_UpgradeModule" Subtype="FSDriveLargeReskin_A" />
+
+        <Block Type="MyObjectBuilder_UpgradeModule" Subtype="PrototechFSDriveLarge" />
+        <Block Type="MyObjectBuilder_UpgradeModule" Subtype="PrototechFSDriveSmall" />
+        <Block Type="MyObjectBuilder_UpgradeModule" Subtype="PrototechFSDriveLarge_S" />
+        <Block Type="MyObjectBuilder_UpgradeModule" Subtype="PrototechFSDriveSmall_S" />
+
+        <Block Type="MyObjectBuilder_UpgradeModule" Subtype="PrototechFSDriveCapital" />
+      </Blocks>
+    </BlockVariantGroup>
+
+    <BlockVariantGroup>
+      <Id Type="MyObjectBuilder_BlockVariantGroup" Subtype="SinkFSDGroup" />
+      <Blocks>
+        <Block Type="MyObjectBuilder_UpgradeModule" Subtype="HeatSinkLarge" />
+        <Block Type="MyObjectBuilder_UpgradeModule" Subtype="HeatSinkSmall" />
+
+        <Block Type="MyObjectBuilder_UpgradeModule" Subtype="HeatSinkVentLarge" />
+        <Block Type="MyObjectBuilder_UpgradeModule" Subtype="HeatSinkVentSmall" />
+      </Blocks>
+    </BlockVariantGroup>
+
+  </BlockVariantGroups>
+</Definitions>

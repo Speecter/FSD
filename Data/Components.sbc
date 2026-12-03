@@ -1,0 +1,35 @@
+<?xml version="1.0"?>
+<Definitions xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <Components>
+
+        <Component>
+            <Id>
+                <TypeId>Component</TypeId>
+                <SubtypeId>HyperCapacitor</SubtypeId>
+            </Id>
+            <DisplayName>Hyper Capacitor</DisplayName>
+            <Icon>Textures\GUI\Icons\component\PrototechCapacitor_Component.dds</Icon>
+            <Size>
+                <X>1.0</X>
+                <Y>1.0</Y>
+                <Z>0.03</Z>
+            </Size>
+            <Mass>20</Mass>
+            <Volume>50</Volume>
+            <Model>Models\Components\PrototechCapacitor_Component.mwm</Model>
+            <PhysicalMaterial>Metal</PhysicalMaterial>
+            <MaxIntegrity>80</MaxIntegrity>
+            <DropProbability>0.3</DropProbability>
+            <Health>40</Health>
+            <MinimumOfferAmount>-1</MinimumOfferAmount>
+            <MaximumOfferAmount>2500</MaximumOfferAmount>
+            <MinimumOrderAmount>0</MinimumOrderAmount>
+            <MaximumOrderAmount>0</MaximumOrderAmount>
+            <CanPlayerOrder>true</CanPlayerOrder>
+			<CanPlayerOffer>true</CanPlayerOffer>
+            <MinimumAcquisitionAmount>1</MinimumAcquisitionAmount>
+            <MaximumAcquisitionAmount>1000</MaximumAcquisitionAmount>
+        </Component>
+
+    </Components>
+</Definitions>

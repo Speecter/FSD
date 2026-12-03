@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Definitions xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <CubeBlocks>
+    <Definition xsi:type="MyObjectBuilder_UpgradeModuleDefinition">
+      <Id>
+        <TypeId>UpgradeModule</TypeId>
+        <SubtypeId>HyperdictorLarge</SubtypeId>
+      </Id>
+      <DisplayName>Hyperdictor</DisplayName>
+      <Icon>Textures\GUI\Icons\Cubes\gravity_generator_spherical.dds</Icon>
+      <Description>Generates a powerful distortion field capable of ripping vessels out of active hyperspace transit and damages and charged "old school" Jump Drives. Blocks hyperdrive startup within the radius while active. Needs to be stationary to operate. Does not work in gravity.
+Power requirement: 150MWh (High) 50MWh (Low)
+Radius: 250km (High) 120km (Low)</Description>
+      <CubeSize>Large</CubeSize>
+      <BlockTopology>TriangleMesh</BlockTopology>
+      <Size x="1" y="1" z="1" />
+      <ModelOffset x="0" y="0" z="0" />
+      <Model>Models\Cubes\Large\GravityGeneratorSpherical.mwm</Model>
+      <Components>
+        <Component Subtype="SteelPlate" Count="80" />
+        <Component Subtype="Construction" Count="100" />
+        <Component Subtype="Superconductor" Count="1800" />
+        <Component Subtype="PowerCell" Count="200" />
+        <Component Subtype="HyperCapacitor" Count="120" />
+        <Component Subtype="GravityGenerator" Count="60" />
+        <Component Subtype="Detector" Count="240" />
+        <Component Subtype="Computer" Count="200" />
+        <Component Subtype="Construction" Count="30" />
+        <Component Subtype="SteelPlate" Count="20" />
+      </Components>
+      <CriticalComponent Subtype="Computer" Index="0" />
+      <MountPoints>
+        <MountPoint Side="Bottom" StartX="0.25" StartY="0.25" EndX="0.75" EndY="0.75" />
+      </MountPoints>
+      <BuildProgressModels>
+        <Model BuildPercentUpperBound="0.33" File="Models\Cubes\Large\GravityGeneratorSphericalConstruction_1.mwm" />
+        <Model BuildPercentUpperBound="0.66" File="Models\Cubes\Large\GravityGeneratorSphericalConstruction_2.mwm" />
+        <Model BuildPercentUpperBound="1.00" File="Models\Cubes\Large\GravityGeneratorSphericalConstruction_3.mwm" />
+      </BuildProgressModels>
+      <BlockPairName>HyperdictorBlock</BlockPairName>
+      <MirroringY>Z</MirroringY>
+      <MirroringZ>Y</MirroringZ>
+      <EdgeType>Light</EdgeType>
+      <BuildTimeSeconds>45</BuildTimeSeconds>
+      <DamageEffectName>Damage_Electrical_Damaged</DamageEffectName>
+      <DamagedSound>ParticleElectrical</DamagedSound>
+      <ResourceSinkGroup>Charging</ResourceSinkGroup>
+      <RequiredPowerInput>10.0</RequiredPowerInput>
+      <PrimarySound>BlockAirVentIdle</PrimarySound>
+    </Definition>
+  </CubeBlocks>
+</Definitions>
