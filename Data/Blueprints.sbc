@@ -8,7 +8,7 @@
                 <SubtypeId>HyperCapacitor</SubtypeId>
             </Id>
             <DisplayName>Hyper Capacitor</DisplayName>
-            <Icon>Textures\GUI\Icons\component\BatteryComponent.dds</Icon>
+            <Icon>Textures\GUI\Icons\component\PrototechCapacitor_Component.dds</Icon>
             <Prerequisites>
                 <Item Amount="10" TypeId="Ingot" SubtypeId="Iron" />
                 <Item Amount="1" TypeId="Ingot" SubtypeId="Silicon" />
